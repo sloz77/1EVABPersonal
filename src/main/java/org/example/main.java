@@ -4,6 +4,9 @@ import java.util.Scanner;
 
 public class main {
 
+
+    public static final String NOMBRE = "Eliminar nombre: ";
+
     public static void main(String[] args) {
 
         cumpleRepo repo = new cumpleRepo();
@@ -11,13 +14,13 @@ public class main {
         boolean salir = false;
 
         while (!salir) {
-            System.out.println("\n=== AGENDA ===");
-            System.out.println("1. Listar");
-            System.out.println("2. Buscar por día");
-            System.out.println("3. Buscar por nombre");
-            System.out.println("4. Añadir");
-            System.out.println("5. Eliminar");
-            System.out.println("6. Salir");
+            System.out.println(Constantes.MENU_TITULO);
+            System.out.println(Constantes.MENU_LISTAR);
+            System.out.println(Constantes.MENU_BUSCAR_DIA);
+            System.out.println(Constantes.MENU_BUSCAR_NOMBRE);
+            System.out.println(Constantes.MENU_ANHADIR);
+            System.out.println(Constantes.MENU_ELIMINAR);
+            System.out.println(Constantes.MENU_SALIR);
 
             String opcion = sc.nextLine();
 
@@ -29,7 +32,7 @@ public class main {
                     break;
 
                 case "2":
-                    System.out.print("Día: ");
+                    System.out.print(Constantes.DIA);
                     int dia = Integer.parseInt(sc.nextLine());
                     for (cumpleAgenda c : repo.BuscarPorDia(dia)) {
                         System.out.println(c.GetNombre());
@@ -37,15 +40,15 @@ public class main {
                     break;
 
                 case "3":
-                    System.out.print("Nombre: ");
+                    System.out.print(Constantes.NOMBRE);
                     cumpleAgenda c = repo.BuscarPorNombre(sc.nextLine());
                     if (c != null) System.out.println(c.GetNombre());
                     break;
 
                 case "4":
-                    System.out.print("Nombre: ");
+                    System.out.print(Constantes.NOMBRE);
                     String nombre = sc.nextLine();
-                    System.out.print("Día: ");
+                    System.out.print(Constantes.DIA);
                     int d = Integer.parseInt(sc.nextLine());
                     System.out.print("Mes: ");
                     int m = Integer.parseInt(sc.nextLine());
@@ -53,7 +56,7 @@ public class main {
                     break;
 
                 case "5":
-                    System.out.print("Eliminar nombre: ");
+                    System.out.print(NOMBRE);
                     repo.EliminarPorNombre(sc.nextLine());
                     break;
 
