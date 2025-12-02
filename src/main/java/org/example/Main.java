@@ -23,7 +23,7 @@ public class Main {
 
             switch (opcion) {
                 case "1":
-                    for (cumpleAgenda c : repo.getLista()) {
+                    for (CumpleAgenda c : repo.getLista()) {
                         System.out.println(c.getNombre());
                     }
                     break;
@@ -31,14 +31,14 @@ public class Main {
                 case "2":
                     System.out.print("Día: ");
                     int dia = Integer.parseInt(sc.nextLine());
-                    for (cumpleAgenda c : repo.BuscarPorDia(dia)) {
+                    for (CumpleAgenda c : repo.BuscarPorDia(dia)) {
                         System.out.println(c.getNombre());
                     }
                     break;
 
                 case "3":
                     System.out.print("Nombre: ");
-                    cumpleAgenda c = repo.BuscarPorNombre(sc.nextLine());
+                    CumpleAgenda c = repo.BuscarPorNombre(sc.nextLine());
                     if (c != null) System.out.println(c.getNombre());
                     break;
 
@@ -49,7 +49,7 @@ public class Main {
                     int d = Integer.parseInt(sc.nextLine());
                     System.out.print("Mes: ");
                     int m = Integer.parseInt(sc.nextLine());
-                    repo.addCumple(new cumpleAgenda(nombre, d, m));
+                    repo.addCumple(new CumpleAgenda(nombre, d, m));
                     break;
 
                 case "5":
